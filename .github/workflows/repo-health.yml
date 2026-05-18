@@ -1,0 +1,19 @@
+name: repo-health
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify baseline files
+        run: |
+          test -f README.md
+          test -f LICENSE
